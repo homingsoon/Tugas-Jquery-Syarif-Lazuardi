@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan jQuery Modern</title>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+      color:white;
+      padding:40px;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    .title h1{
+      font-size:42px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      color:#cbd5e1;
+      font-size:16px;
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:22px;
+      padding:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h2{
+      margin-bottom:15px;
+      font-size:22px;
+    }
+
+    .card p{
+      color:#cbd5e1;
+      margin-bottom:15px;
+      line-height:1.6;
+    }
+
+    button{
+      padding:10px 18px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(135deg,#38bdf8,#6366f1);
+      color:white;
+      cursor:pointer;
+      margin:5px;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      opacity:0.9;
+    }
+
+    .fade-box,
+    .animate-box,
+    .stop-box{
+      width:100px;
+      height:100px;
+      border-radius:20px;
+      margin-top:20px;
+      background:linear-gradient(135deg,#ec4899,#8b5cf6);
+      position:relative;
+    }
+
+    .panel{
+      display:none;
+      margin-top:15px;
+      padding:18px;
+      border-radius:15px;
+      background:rgba(255,255,255,0.1);
+      color:#e2e8f0;
+    }
+
+    .chain-text{
+      font-size:20px;
+      font-weight:600;
+      margin-top:15px;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:40px;
+      color:#94a3b8;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="title">
+    <h1>Modern jQuery Playground</h1>
+    <p>Latihan JQuery Hide/Show, Fade, Slide, Animate, Stop, Callback & Chaining</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Hide Show -->
+    <div class="card">
+      <h2>Hide & Show</h2>
+
+      <p class="text-hide">
+        JQuery dapat menyembunyikan dan menampilkan elemen secara dinamis.
+      </p>
+
+      <button id="hideBtn">Hide</button>
+      <button id="showBtn">Show</button>
+    </div>
+
+    <!-- Fade -->
+    <div class="card">
+      <h2>Fade Effect</h2>
+
+      <button id="fadeBtn">Fade Toggle</button>
+
+      <div class="fade-box"></div>
+    </div>
+
+    <!-- Slide -->
+    <div class="card">
+      <h2>Slide Effect</h2>
+
+      <button id="slideBtn">Open Panel</button>
+
+      <div class="panel">
+        Ini adalah efek slideToggle() dari JQuery dengan tampilan modern.
+      </div>
+    </div>
+
+    <!-- Animate -->
+    <div class="card">
+      <h2>Animate</h2>
+
+      <button id="animateBtn">Start Animation</button>
+
+      <div class="animate-box"></div>
+    </div>
+
+    <!-- Stop -->
+    <div class="card">
+      <h2>Stop Animation</h2>
+
+      <button id="startBtn">Run</button>
+      <button id="stopBtn">Stop</button>
+
+      <div class="stop-box"></div>
+    </div>
+
+    <!-- Callback & Chaining -->
+    <div class="card">
+      <h2>Callback & Chaining</h2>
+
+      <button id="chainBtn">Run Effect</button>
+
+      <div class="chain-text">
+        JQuery Chaining Effect
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 - Latihan JQuery Modern Design
+  </div>
+
+  <script>
+
+    $(document).ready(function(){
+
+      // Hide Show
+      $("#hideBtn").click(function(){
+        $(".text-hide").hide(700);
+      });
+
+      $("#showBtn").click(function(){
+        $(".text-hide").show(700);
+      });
+
+      // Fade
+      $("#fadeBtn").click(function(){
+        $(".fade-box").fadeToggle(1000);
+      });
+
+      // Slide
+      $("#slideBtn").click(function(){
+        $(".panel").slideToggle(800);
+      });
+
+      // Animate
+      $("#animateBtn").click(function(){
+
+        $(".animate-box").animate({
+          left:'150px',
+          opacity:'0.5',
+          width:'140px',
+          height:'140px'
+        },1000);
+
+        $(".animate-box").animate({
+          left:'0px',
+          opacity:'1',
+          width:'100px',
+          height:'100px'
+        },1000);
+
+      });
+
+      // Stop
+      $("#startBtn").click(function(){
+
+        $(".stop-box").animate({
+          width:'250px'
+        },3000);
+
+      });
+
+      $("#stopBtn").click(function(){
+        $(".stop-box").stop();
+      });
+
+      // Callback + Chaining
+      $("#chainBtn").click(function(){
+
+        $(".chain-text")
+          .css("color","#38bdf8")
+          .slideUp(800)
+          .slideDown(800)
+          .fadeOut(500)
+          .fadeIn(500,function(){
+
+            alert("Callback berhasil dijalankan!");
+
+          });
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
